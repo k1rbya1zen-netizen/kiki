@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kleding Simulator</title>
+<style>
+  /* --- GLOBAL RESET --- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; background-color: #fff; color: #111; line-height: 1.4; }
+  a { text-decoration: none; color: inherit; }
+
+  /* --- TOP BAR --- */
+  header { width: 100%; border-bottom: 1px solid #eee; background-color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 12px 40px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+  nav { display: flex; gap: 20px; font-size: 14px; }
+  nav a:hover { text-decoration: underline; }
+  .search { flex-grow: 1; display: flex; justify-content: center; }
+  .search input { width: 400px; padding: 8px 15px; border: 1px solid #ccc; border-radius: 30px; font-size: 14px; }
+  .icons { display: flex; gap: 18px; font-size: 20px; }
+
+  /* --- HERO BANNER --- */
+  .hero { background: url('https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat; height: 320px; display: flex; align-items: flex-end; justify-content: flex-start; padding: 50px; color: white; }
+  .hero h1 { font-size: 42px; font-weight: 700; max-width: 500px; }
+
+  /* --- MAIN CONTENT --- */
+  main { max-width: 1300px; margin: 50px auto; padding: 0 40px; }
+  h2.section-title { font-size: 22px; margin-bottom: 25px; }
+
+  /* --- PRODUCT GRID --- */
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 35px; }
+  .product { border: 1px solid #eee; border-radius: 10px; overflow: hidden; transition: all 0.25s ease; background: #fff; cursor: pointer; }
+  .product:hover { transform: translateY(-3px); box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08); }
+  .product img { width: 100%; height: 320px; object-fit: cover; }
+  .product-info { padding: 10px 14px 15px; }
+  .brand { font-size: 13px; color: #666; }
+  .name { font-size: 15px; margin-top: 5px; }
+  .price { font-weight: 700; margin-top: 8px; }
+
+  /* --- ROLE POPUP --- */
+  .role-popup, .role-detail { display: none; position: fixed; inset:0; background: rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:999; }
+  .role-popup-content, .role-detail-content { background:#fff; padding:30px; border-radius:12px; max-width:900px; width:90%; max-height:90%; overflow:auto; position:relative; }
+  .role-card { border:1px solid #eee; border-radius:8px; padding:15px; cursor:pointer; transition:0.2s; background:#f9f9f9; }
+  .role-card:hover { transform:translateY(-3px); box-shadow:0 3px 8px rgba(0,0,0,0.1); }
+  .role-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin-top:20px; }
+  .role-detail-content h3 { margin-bottom:10px; }
+  .role-detail-content p { margin-bottom:8px; }
+  .role-detail-content .reviews p { font-style:italic; font-size:14px; margin-bottom:5px; }
+  .close { position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer; }
+  .confirm { padding:10px 20px; background:#2f80ed; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold; margin-top:15px; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FASHION SIM</div>
+  <nav>
+    <a href="#">Dames</a>
+    <a href="#">Heren</a>
+    <a href="#">Kinderen</a>
+    <a href="#">Duurzaam</a>
+    <a href="#">Sale</a>
+  </nav>
+  <div class="search"><input type="text" placeholder="Zoek naar kleding, merken of stijlen..."></div>
+  <div class="icons"><span>❤️</span> <span>🛒</span> <span>👤</span></div>
+</header>
+
+<section class="hero"><h1>Ontdek jouw stijl — shop bewust, koop slim.</h1></section>
+
+<main>
+  <h2 class="section-title">Nieuwe items voor jou</h2>
+  <div class="product-grid">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80" alt="T-shirt">
+      <div class="product-info"><p class="brand">BASICS</p><p class="name">Wit katoenen T-shirt</p><p class="price">€14,99</p></div>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1593032465171-cd3e68ad9f51?auto=format&fit=crop&w=600&q=80" alt="Jeans">
+      <div class="product-info"><p class="brand">DENIM CO</p><p class="name">High Waist Jeans</p><p class="price">€39,99</p></div>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80" alt="Jas">
+      <div class="product-info"><p class="brand">URBAN EDGE</p><p class="name">Leren jas zwart</p><p class="price">€89,99</p></div>
+    </div>
+  </div>
+</main>
+
+<footer>© 2025 Fashion Simulator | Prototype voor bewust winkelgedrag</footer>
+
+<!-- ROLE POPUP -->
+<div id="role-popup" class="role-popup">
+  <div class="role-popup-content">
+    <span class="close" onclick="closeRolePopup()">&times;</span>
+    <h2>Welkom bij het schoolproject!</h2>
+    <p>Voor dit project observeer je consumentengedrag en ontdek je hoe mensen bewuster kleding kiezen. Kies een rol hieronder om te starten.</p>
+    <div class="role-grid">
+      <div class="role-card">De Spiegel</div>
+      <div class="role-card">De Zoeker</div>
+      <div class="role-card">De Waarschuwing</div>
+      <div class="role-card">De Wieger</div>
+      <div class="role-card">De Waardezoeker</div>
+      <div class="role-card">De Tijd</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE DETAIL MODAL -->
+<div id="role-detail" class="role-detail">
+  <div class="role-detail-content">
+    <span class="close" onclick="closeRoleDetail()">&times;</span>
+    <h3 id="role-title"></h3>
+    <p id="role-desc"></p>
+    <div class="reviews">
+      <p id="review1"></p>
+      <p id="review2"></p>
+    </div>
+    <button class="confirm" onclick="confirmRole()">Bevestig rol</button>
+  </div>
+</div>
+
+<script>
+  // Toon popup bij laden
+  window.onload = ()=>{document.getElementById('role-popup').style.display='flex';};
+  function closeRolePopup(){document.getElementById('role-popup').style.display='none';}
+
+  let selectedRoleIndex = null;
+
+  const roles = [
+    {name:"De Spiegel", desc:"Kijk met aandacht naar je keuzes.", reviews:["⭐⭐⭐⭐ – Helpt echt bij bewust kiezen.","⭐⭐⭐ – Interessant, soms lastig."]},
+    {name:"De Zoeker", desc:"Vergelijk bewust in plaats van snel te kiezen.", reviews:["⭐⭐⭐⭐ – Leuk om alternatieven te ontdekken.","⭐⭐⭐ – Had wat meer variatie verwacht."]},
+    {name:"De Waarschuwing", desc:"Leer kwaliteit herkennen.", reviews:["⭐⭐⭐⭐ – Herken sneller goedkope kleding.","⭐⭐⭐ – Soms moeilijk om slijtage in te schatten."]},
+    {name:"De Wieger", desc:"Kijk voorbij marketing.", reviews:["⭐⭐⭐⭐ – Let nu meer op materiaal en herkomst.","⭐⭐⭐ – Sommige beschrijvingen vaag."]},
+    {name:"De Waardezoeker", desc:"Koop bewust met beperkt budget.", reviews:["⭐⭐⭐⭐ – Hele outfit binnen budget samengesteld.","⭐⭐⭐ – Budget soms krap maar leerzaam."]},
+    {name:"De Tijd", desc:"Verken duurzame manieren van shoppen.", reviews:["⭐⭐⭐⭐ – Tweedehands vond ik super leuk!","⭐⭐⭐ – Leuk concept, iets meer tijd nodig."]}
+  ];
+
+  const rolePages = ["spiegel.html","zoeker.html","waarschuwing.html","wieger.html","waardezoeker.html","tijd.html"];
+
+  function showRoleDetail(title, desc, review1, review2, index){
+    document.getElementById('role-title').innerText = title;
+    document.getElementById('role-desc').innerText = desc;
+    document.getElementById('review1').innerText = review1;
+    document.getElementById('review2').innerText = review2;
+    document.getElementById('role-detail').style.display = 'flex';
+    selectedRoleIndex = index;
+  }
+
+  function closeRoleDetail(){document.getElementById('role-detail').style.display='none';}
+  function confirmRole(){if(selectedRoleIndex!==null){window.location.href=rolePages[selectedRoleIndex];}}
+
+  document.querySelectorAll('.role-card').forEach((card,index)=>{
+    card.onclick = ()=>{showRoleDetail(roles[index].name,roles[index].desc,roles[index].reviews[0],roles[index].reviews[1],index);};
+  });
+</script>
+
+</body>
+</html>

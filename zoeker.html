@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Zoeker - Duurzame Winkels</title>
+<style>
+  body { font-family: "Helvetica Neue", Arial, sans-serif; background: #fff; margin:0; padding:0; color:#111; }
+  header { display:flex; justify-content: space-between; align-items:center; padding:12px 40px; border-bottom:1px solid #eee; position:sticky; top:0; background:#fff; z-index:100; }
+  .logo { font-size:22px; font-weight:700; }
+  nav a { margin-right:15px; text-decoration:none; color:#111; font-size:14px; }
+  nav a:hover { text-decoration:underline; }
+  main { max-width:1300px; margin:50px auto; padding:0 40px; }
+  h1 { margin-bottom:20px; }
+  .store-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+  .store { border:1px solid #eee; border-radius:10px; padding:10px; cursor:pointer; transition:all 0.2s; background:#fff; }
+  .store:hover { transform:translateY(-3px); box-shadow:0 5px 12px rgba(0,0,0,0.08); }
+  .store img { width:100%; height:180px; object-fit:cover; border-radius:6px; }
+  .store p { margin-top:5px; font-size:14px; text-align:center; }
+  .store-detail { display:none; border:1px solid #eee; padding:20px; border-radius:10px; margin-top:30px; background:#f9f9f9; }
+  .store-detail h3 { margin-bottom:10px; }
+  .items-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:15px; margin-top:15px; }
+  .item { border:1px solid #ddd; border-radius:8px; overflow:hidden; cursor:pointer; transition:all 0.2s; background:#fff; }
+  .item img { width:100%; height:150px; object-fit:cover; }
+  .item p { padding:5px; font-size:13px; text-align:center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FASHION SIM</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#">Dames</a>
+    <a href="#">Heren</a>
+    <a href="#">Kinderen</a>
+  </nav>
+</header>
+
+<main>
+  <h1>De Zoeker - Duurzame winkels</h1>
+  <div class="store-grid" id="store-grid">
+    <!-- Winkels via JS -->
+  </div>
+
+  <div class="store-detail" id="store-detail">
+    <h3 id="store-name"></h3>
+    <p id="store-review" style="font-style:italic; color:#555;"></p>
+    <div class="items-grid" id="store-items">
+      <!-- Kledingstukken per winkel -->
+    </div>
+  </div>
+</main>
+
+<script>
+const stores = [
+  {name:"VintageShop Amsterdam", review:"⭐⭐⭐⭐ – Geweldige selectie tweedehands kleding!", items:[
+    {name:"Wit T-shirt", img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80"},
+    {name:"Spijkerbroek", img:"https://images.unsplash.com/photo-1593032465171-cd3e68ad9f51?auto=format&fit=crop&w=600&q=80"},
+    {name:"Jas", img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80"},
+  ]},
+  {name:"EcoFashion Utrecht", review:"⭐⭐⭐ – Leuk om duurzame merken te ontdekken!", items:[
+    {name:"Trui", img:"https://images.unsplash.com/photo-1593032394311-9fd3be3a1c1f?auto=format&fit=crop&w=600&q=80"},
+    {name:"Rok", img:"https://images.unsplash.com/photo-1523381213354-81dbaaa0055c?auto=format&w=600&q=80"},
+    {name:"Sneakers", img:"https://images.unsplash.com/photo-1607344645866-009c3cdbb914?auto=format&w=600&q=80"},
+  ]},
+  {name:"GreenWardrobe", review:"⭐⭐⭐⭐ – Helemaal blij met de ethische kledingstukken!", items:[
+    {name:"Hoodie", img:"https://images.unsplash.com/photo-1512436807500-44b2d7b34f0b?auto=format&w=600&q=80"},
+    {name:"Blazer", img:"https://images.unsplash.com/photo-1528701800489-20be0f1d2f8b?auto=format&w=600&q=80"},
+    {name:"T-shirt", img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&w=600&q=80"},
+  ]}
+  // Voeg hier extra winkels toe als nodig
+];
+
+const storeGrid = document.getElementById('store-grid');
+const detail = document.getElementById('store-detail');
+const storeName = document.getElementById('store-name');
+const storeReview = document.getElementById('store-review');
+const storeItems = document.getElementById('store-items');
+
+// Maak winkel cards
+stores.forEach((store,index)=>{
+  const div=document.createElement('div');
+  div.className="store";
+  div.innerHTML=`<img src="${store.items[0].img}"><p>${store.name}</p>`;
+  div.onclick = ()=>{
+    storeName.innerText = store.name;
+    storeReview.innerText = store.review;
+    storeItems.innerHTML="";
+    store.items.forEach(i=>{
+      const itemDiv = document.createElement('div');
+      itemDiv.className="item";
+      itemDiv.innerHTML=`<img src="${i.img}"><p>${i.name}</p>`;
+      storeItems.appendChild(itemDiv);
+    });
+    detail.style.display="block";
+    detail.scrollIntoView({behavior:"smooth"});
+  };
+  storeGrid.appendChild(div);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Spiegel - Opdracht</title>
+<style>
+  body { font-family: "Helvetica Neue", Arial, sans-serif; background:#fff; color:#111; line-height:1.4; margin:0; padding:0; }
+  header { width:100%; border-bottom:1px solid #eee; background:#fff; display:flex; align-items:center; justify-content:space-between; padding:12px 40px; position:sticky; top:0; z-index:100; }
+  .logo { font-size:22px; font-weight:700; letter-spacing:1px; }
+  nav { display:flex; gap:20px; font-size:14px; }
+  nav a:hover { text-decoration:underline; }
+  main { max-width:1300px; margin:50px auto; padding:0 40px; }
+  h1,h2 { margin-bottom:20px; }
+  .task { border:1px solid #eee; padding:20px; border-radius:10px; margin-bottom:20px; }
+  .gallery { display:grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap:15px; margin-bottom:20px; }
+  .item { border:1px solid #eee; border-radius:8px; overflow:hidden; background:#f9f9f9; padding:5px; }
+  .item img { width:100%; height:150px; object-fit:cover; }
+  .notes { margin-top:5px; display:flex; flex-direction:column; gap:5px; }
+  .notes input, .notes textarea { width:100%; padding:5px; border:1px solid #ccc; border-radius:5px; font-size:14px; }
+  .pagination { display:flex; gap:10px; justify-content:center; margin-top:20px; margin-bottom:40px; }
+  .pagination button { padding:8px 15px; border:none; border-radius:5px; cursor:pointer; background:#2f80ed; color:white; font-weight:bold; }
+  .pagination button.disabled { background:#ccc; cursor:not-allowed; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FASHION SIM</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#">Dames</a>
+    <a href="#">Heren</a>
+    <a href="#">Kinderen</a>
+    <a href="#">Duurzaam</a>
+    <a href="#">Sale</a>
+  </nav>
+</header>
+
+<main>
+  <h1>De Spiegel</h1>
+  <h2>Kijk met aandacht naar je keuzes</h2>
+
+  <div class="task">
+    <p>Scroll door de items en kies 3 items die je aandacht trekken. Beantwoord bij elk item de vragen:</p>
+    <ol>
+      <li>Wat vind je van het uiterlijk?</li>
+      <li>Wat denk je over de prijs?</li>
+      <li>Bij welke mode trend sluit het aan?</li>
+    </ol>
+  </div>
+
+  <div id="gallery-container">
+    <div class="gallery" id="gallery"></div>
+    <div class="pagination">
+      <button id="prev-btn">Vorige</button>
+      <button id="next-btn">Volgende</button>
+    </div>
+  </div>
+</main>
+
+<script>
+  // --- Kledingstukken data per pagina ---
+  const pages = [
+    [
+      {img:"https://images.unsplash.com/photo-1607344645866-009c3cdbb914?auto=format&fit=crop&w=200&q=80", name:"Witte sneakers"},
+      {img:"https://images.unsplash.com/photo-1593032394311-9fd3be3a1c1f?auto=format&fit=crop&w=200&q=80", name:"Beige trui"},
+      {img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=200&q=80", name:"Leren jas zwart"},
+      {img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=200&q=80", name:"T-shirt wit"},
+      {img:"https://images.unsplash.com/photo-1593032465171-cd3e68ad9f51?auto=format&fit=crop&w=200&q=80", name:"High Waist Jeans"},
+      {img:"https://images.unsplash.com/photo-1607344645866-009c3cdbb914?auto=format&fit=crop&w=200&q=80", name:"Sneakers zwart"},
+      {img:"https://images.unsplash.com/photo-1528701800489-20be0f1d2f8b?auto=format&fit=crop&w=200&q=80", name:"Blazer beige"},
+      {img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=200&q=80", name:"Rode jurk"},
+      {img:"https://images.unsplash.com/photo-1593032394311-9fd3be3a1c1f?auto=format&fit=crop&w=200&q=80", name:"Grijze trui"},
+      {img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=200&q=80", name:"Spijkerbroek blauw"}
+    ],
+    [
+      {img:"https://images.unsplash.com/photo-1593032465171-cd3e68ad9f51?auto=format&fit=crop&w=200&q=80", name:"Zwarte hoodie"},
+      {img:"https://images.unsplash.com/photo-1607344645866-009c3cdbb914?auto=format&fit=crop&w=200&q=80", name:"Witte blouse"},
+      {img:"https://images.unsplash.com/photo-1528701800489-20be0f1d2f8b?auto=format&w=200&q=80", name:"Donker blauwe jas"},
+      {img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&w=200&q=80", name:"Groene trui"},
+      {img:"https://images.unsplash.com/photo-1593032394311-9fd3be3a1c1f?auto=format&w=200&q=80", name:"Zwarte pantalon"},
+      {img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&w=200&q=80", name:"Beige jas"},
+      {img:"https://images.unsplash.com/photo-1593032465171-cd3e68ad9f51?auto=format&w=200&q=80", name:"Roze top"},
+      {img:"https://images.unsplash.com/photo-1607344645866-009c3cdbb914?auto=format&w=200&q=80", name:"Denim short"},
+      {img:"https://images.unsplash.com/photo-1528701800489-20be0f1d2f8b?auto=format&w=200&q=80", name:"Wollen jas"},
+      {img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&w=200&q=80", name:"Blauwe trui"}
+    ],
+    [
+      {img:"https://images.unsplash.com/photo-1593032394311-9fd3be3a1c1f?auto=format&w=200&q=80", name:"Beige broek"},
+      {img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&w=200&q=80", name:"Grijze hoodie"},
+      {img:"https://images.unsplash.com/photo-1593032465171-cd3e68ad9f51?auto=format&w=200&q=80", name:"Witte jas"},
+      {img:"https://images.unsplash.com/photo-1607344645866-009c3cdbb914?auto=format&w=200&q=80", name:"Rode trui"},
+      {img:"https://images.unsplash.com/photo-1528701800489-20be0f1d2f8b?auto=format&w=200&q=80", name:"Zwarte top"},
+      {img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&w=200&q=80", name:"Blauwe jeans"},
+      {img:"https://images.unsplash.com/photo-1593032394311-9fd3be3a1c1f?auto=format&w=200&q=80", name:"Bruine jas"},
+      {img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&w=200&q=80", name:"Beige trui"},
+      {img:"https://images.unsplash.com/photo-1593032465171-cd3e68ad9f51?auto=format&w=200&q=80", name:"Groene blouse"},
+      {img:"https://images.unsplash.com/photo-1607344645866-009c3cdbb914?auto=format&w=200&q=80", name:"Zwarte blazer"}
+    ],
+    [
+      {img:"https://images.unsplash.com/photo-1528701800489-20be0f1d2f8b?auto=format&w=200&q=80", name:"Wollen trui"},
+      {img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&w=200&q=80", name:"Denim jas"},
+      {img:"https://images.unsplash.com/photo-1593032394311-9fd3be3a1c1f?auto=format&w=200&q=80", name:"Zwarte broek"},
+      {img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&w=200&q=80", name:"Witte trui"},
+      {img:"https://images.unsplash.com/photo-1593032465171-cd3e68ad9f51?auto=format&w=200&q=80", name:"Rode broek"},
+      {img:"https://images.unsplash.com/photo-1607344645866-009c3cdbb914?auto=format&w=200&q=80", name:"Blauwe hoodie"},
+      {img:"https://images.unsplash.com/photo-1528701800489-20be0f1d2f8b?auto=format&w=200&q=80", name:"Beige top"},
+      {img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&w=200&q=80", name:"Zwarte jas"},
+      {img:"https://images.unsplash.com/photo-1593032394311-9fd3be3a1c1f?auto=format&w=200&q=80", name:"Witte blouse"},
+      {img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&w=200&q=80", name:"Grijze jas"}
+    ]
+  ];
+
+  let currentPage = 0;
+
+  const galleryEl = document.getElementById('gallery');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+
+  function renderGallery(){
+    galleryEl.innerHTML = '';
+    pages[currentPage].forEach((item,index)=>{
+      const div = document.createElement('div');
+      div.classList.add('item');
+      div.innerHTML = `
+        <img src="${item.img}" alt="${item.name}">
+        <div class="notes">
+          <input type="text" placeholder="Uiterlijk">
+          <input type="text" placeholder="Prijs">
+          <input type="text" placeholder="Trend">
+        </div>
+      `;
+      galleryEl.appendChild(div);
+    });
+
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage === pages.length-1;
+    prevBtn.classList.toggle('disabled', currentPage===0);
+    nextBtn.classList.toggle('disabled', currentPage===pages.length-1);
+  }
+
+  prevBtn.onclick = ()=>{
+    if(currentPage>0){currentPage--; renderGallery();}
+  }
+
+  nextBtn.onclick = ()=>{
+    if(currentPage<pages.length-1){currentPage++; renderGallery();}
+  }
+
+  renderGallery(); // eerste render
+</script>
+
+</body>
+</html>

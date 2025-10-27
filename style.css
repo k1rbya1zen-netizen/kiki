@@ -1,0 +1,40 @@
+/* --- GLOBAL RESET --- */
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; background-color: #fff; color:#111; line-height:1.4; }
+
+/* --- HEADER --- */
+header { width:100%; border-bottom:1px solid #eee; background-color:#fff; display:flex; align-items:center; justify-content:space-between; padding:12px 40px; position:sticky; top:0; z-index:100; }
+.logo { font-size:22px; font-weight:700; letter-spacing:1px; }
+nav { display:flex; gap:20px; font-size:14px; }
+nav a:hover { text-decoration:underline; }
+.search { flex-grow:1; display:flex; justify-content:center; }
+.search input { width:400px; padding:8px 15px; border:1px solid #ccc; border-radius:30px; font-size:14px; }
+.icons { display:flex; gap:18px; font-size:20px; cursor:pointer; }
+
+/* --- HERO --- */
+.hero { background:url('https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat; height:320px; display:flex; align-items:flex-end; padding:50px; color:white; }
+.hero h1 { font-size:42px; font-weight:700; max-width:500px; }
+
+/* --- SECTION TITLES --- */
+.section-title { font-size:22px; margin:30px 0 15px; text-align:center; }
+
+/* --- PRODUCT GRID --- */
+.product-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:25px; }
+.product { border:1px solid #eee; border-radius:10px; overflow:hidden; transition:all 0.25s ease; background:#fff; cursor:pointer; }
+.product:hover { transform:translateY(-3px); box-shadow:0 5px 12px rgba(0,0,0,0.08); }
+.product img { width:100%; height:320px; object-fit:cover; }
+.product-info { padding:10px 14px 15px; text-align:center; }
+.product-info h3 { font-size:16px; margin-top:8px; }
+
+/* --- ROLE CARDS --- */
+.role-cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:20px; }
+.role-card { background:#fff; padding:20px; border-radius:10px; width:220px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.15); transition:all 0.25s ease; cursor:pointer; }
+.role-card:hover { transform:translateY(-3px); box-shadow:0 5px 12px rgba(0,0,0,0.08); }
+
+/* --- POPUP --- */
+.popup { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; }
+.popup-content { background:#fff; padding:2rem; border-radius:10px; text-align:center; max-width:500px; }
+.close { float:right; cursor:pointer; font-size:1.5rem; }
+
+/* --- FOOTER --- */
+footer { text-align:center; color:#777; font-size:13px; padding:40px 0; border-top:1px solid #eee; margin-top:60px; }

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Waarschuwing - Fashion Simulator</title>
+<style>
+  body { font-family: "Helvetica Neue", Arial, sans-serif; background:#fff; margin:0; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:12px 40px; border-bottom:1px solid #eee; position:sticky; top:0; background:#fff; z-index:100; }
+  .logo { font-size:22px; font-weight:700; }
+  nav { display:flex; gap:20px; font-size:14px; }
+  nav a:hover { text-decoration:underline; }
+  .container { display:flex; max-width:1200px; margin:40px auto; gap:40px; }
+  .left, .right { flex:1; }
+  .clothes { display:grid; grid-template-columns:repeat(2, 1fr); gap:15px; }
+  .clothes img { width:100%; cursor:pointer; border:2px solid transparent; border-radius:8px; }
+  .clothes img.selected { border-color:orange; }
+  .selection { border:1px solid #eee; padding:15px; border-radius:8px; }
+  .selection h3 { margin-bottom:10px; }
+  .selection ul { list-style:none; padding-left:0; }
+  .selection li { margin-bottom:8px; }
+  .feedback { margin-top:20px; }
+  .feedback p.correct { color:green; }
+  .feedback p.incorrect { color:red; }
+  button { padding:8px 15px; background:indigo; color:white; border:none; border-radius:6px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">FASHION SIM</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#">Dames</a>
+    <a href="#">Heren</a>
+  </nav>
+</header>
+
+<h1 style="text-align:center; margin-top:30px;">De Waarschuwing: Leer kwaliteit herkennen</h1>
+<p style="text-align:center; max-width:800px; margin:10px auto;">Kies de 5 kledingstukken waarvan jij denkt dat ze van lage kwaliteit zijn en snel kunnen slijten. Klik op OK om te zien of je keuzes kloppen!</p>
+
+<div class="container">
+  <div class="left">
+    <div class="clothes">
+      <img src="https://images.unsplash.com/photo-1593032465171-cd3e68ad9f51?auto=format&fit=crop&w=400&q=80" alt="Jeans" data-quality="low">
+      <img src="https://images.unsplash.com/photo-1528701800489-20be0f1d2f8b?auto=format&fit=crop&w=400&q=80" alt="Blazer" data-quality="high">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=400&q=80" alt="T-shirt" data-quality="low">
+      <img src="https://images.unsplash.com/photo-1593032394311-9fd3be3a1c1f?auto=format&fit=crop&w=400&q=80" alt="Trui" data-quality="high">
+      <img src="https://images.unsplash.com/photo-1607344645866-009c3cdbb914?auto=format&fit=crop&w=400&q=80" alt="Sneakers" data-quality="low">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80" alt="Jas" data-quality="high">
+      <img src="https://images.unsplash.com/photo-1526178614706-0e1b9a1a1f4a?auto=format&fit=crop&w=400&q=80" alt="Schoenen" data-quality="low">
+      <img src="https://images.unsplash.com/photo-1584999734232-0f3b3d9b1d0a?auto=format&fit=crop&w=400&q=80" alt="Broek" data-quality="high">
+      <img src="https://images.unsplash.com/photo-1533190155012-0a9f6f2d3f0b?auto=format&fit=crop&w=400&q=80" alt="Jas 2" data-quality="low">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=400&q=80" alt="Shirt" data-quality="high">
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="selection">
+      <h3>Jouw selectie</h3>
+      <ul id="selected-list"></ul>
+      <button id="check-btn">OK</button>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const clothes = document.querySelectorAll('.clothes img');
+  const selectedList = document.getElementById('selected-list');
+  const feedbackDiv = document.getElementById('feedback');
+  let selectedItems = [];
+
+  clothes.forEach(img=>{
+    img.addEventListener('click', ()=>{
+      const alt = img.alt;
+      if(selectedItems.includes(img)){
+        selectedItems = selectedItems.filter(i=>i!==img);
+        img.classList.remove('selected');
+      } else {
+        if(selectedItems.length < 5){
+          selectedItems.push(img);
+          img.classList.add('selected');
+        } else {
+          alert('Je kunt maximaal 5 kledingstukken selecteren.');
+        }
+      }
+      updateSelectedList();
+    });
+  });
+
+  function updateSelectedList(){
+    selectedList.innerHTML = '';
+    selectedItems.forEach(img=>{
+      const li = document.createElement('li');
+      li.innerText = img.alt;
+      selectedList.appendChild(li);
+    });
+    feedbackDiv.innerHTML = '';
+  }
+
+  document.getElementById('check-btn').addEventListener('click', ()=>{
+    feedbackDiv.innerHTML = '';
+    selectedItems.forEach(img=>{
+      const p = document.createElement('p');
+      if(img.dataset.quality === 'low'){
+        p.innerText = `${img.alt} ✅ Goed geraden!`;
+        p.classList.add('correct');
+      } else {
+        p.innerText = `${img.alt} ❌ Niet correct, let op materiaal en afwerking.`;
+        p.classList.add('incorrect');
+      }
+      feedbackDiv.appendChild(p);
+    });
+  });
+</script>
+
+</body>
+ <script src="waarschuwing.js"></script> 
+ <script src="https://cdn.jsdelivr.net/npm/p5@1.6.0/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5.webserial.min.js"></script>
+</html>
